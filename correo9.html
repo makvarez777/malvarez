@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Envío de Correo Electrónico</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f1f5f9; padding: 20px; display: flex; justify-content: center; }
+        .caja-formulario { background-color: #ffffff; max-width: 450px; width: 100%; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .campo { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input, textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        textarea { height: 100px; resize: vertical; }
+        .boton-enviar { background-color: #10b981; color: white; border: none; padding: 12px; width: 100%; font-size: 16px; font-weight: bold; border-radius: 4px; cursor: pointer; }
+        .boton-enviar:hover { background-color: #059669; }
+    </style>
+</head>
+<body>
+
+<div class="caja-formulario">
+    <h2>ENVIO DE CORREO ELECTRONICO</h2>
+    
+    <form id="miFormulario" action="https://formsubmit.co/temporal@mail.com" method="POST">
+        
+        <input type="hidden" name="_url" value="https://formsubmit.co/thanks">
+        <input type="hidden" name="_subject" value="Datos capturados desde el Formulario Web">
+        <input type="hidden" name="_captcha" value="false"> 
+
+        <div class="campo">
+            <label>Nombre del Remitente:</label>
+            <input type="text" name="Remitente" required>
+        </div>
+
+        <div class="campo">
+            <label>Correo Destinatario:</label>
+            <input type="email" id="correoDestino" name="email" required>
+        </div>
+
+        <div class="campo">
+            <label>Asunto:</label>
+            <input type="text" name="Asunto_Mensaje" required>
+        </div>
+
+        <div class="campo">
+            <label>Descripcion del Mensaje:</label>
+            <textarea name="Contenido_Descripcion" required></textarea>
+        </div>
+
+        <button type="submit" class="boton-enviar">Enviar Correo Ahora</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('miFormulario').addEventListener('submit', function(event) {
+        // 1. Capturamos el correo electrónico que escribió el usuario
+        const emailDestino = document.getElementById('correoDestino').value.trim();
+        
+        // 2. Modificamos el atributo 'action' del formulario con el nuevo correo
+        if (emailDestino) {
+            this.action = `https://formsubmit.co/${emailDestino}`;
+        }
+    });
+</script>
+
+</body>
+</html>
